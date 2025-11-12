@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Homepage{% endblock %}</title>
+
+  <!-- Embedded styles so no separate static file is required -->
+  <style>
+  :root{
+    --bg:#f6f8fa;
+    --card:#ffffff;
+    --accent:#2b6cb0;
+    --accent-dark:#2c5282;
+    --muted:#6b7280;
+    --radius:12px;
+    --maxw:720px;
+    --font-sans: "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:var(--font-sans);
+    background:linear-gradient(180deg,var(--bg),#ffffff);
+    color:#111827;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+  }
+  .container{
+    width:100%;
+    max-width:var(--maxw);
+  }
+  .hero{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:40px;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(15,23,42,0.08);
+  }
+  .headline{
+    margin:0 0 12px 0;
+    font-size:2rem;
+    color:var(--accent-dark);
+  }
+  .intro{
+    color:var(--muted);
+    margin:0 0 24px 0;
+    line-height:1.5;
+  }
+  .nav-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;
+    padding:10px 18px;
+    background:var(--accent);
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:background .15s ease;
+  }
+  .btn:hover{background:var(--accent-dark)}
+  .btn.small{padding:8px 12px;font-size:0.95rem}
+  .page{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:0 6px 18px rgba(15,23,42,0.06);
+  }
+  .footer{
+    margin-top:16px;
+    text-align:center;
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+  </style>
+</head>
+<body>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <p>&copy; {% now "Y" %} My Site</p>
+  </footer>
+</body>
+</html>

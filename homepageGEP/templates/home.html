@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+  <section class="hero" role="region" aria-labelledby="hero-heading">
+    <h1 id="hero-heading" class="headline">Welcome to Our Site</h1>
+    <p class="intro">This is a simple Django homepage created for the assignment. Use the buttons below to navigate.</p>
+    <nav class="nav-buttons" aria-label="Primary">
+      <a class="btn" href="{% url 'salesapp:login' %}" data-action="navigate">Login</a>
+      <a class="btn" href="{% url 'salesapp:about' %}" data-action="navigate">About Us</a>
+      <a class="btn" href="{% url 'salesapp:contact' %}" data-action="navigate">Contact Us</a>
+    </nav>
+  </section>
+{% endblock %}

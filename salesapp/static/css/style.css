@@ -1,0 +1,96 @@
+/* Separate stylesheet for homepageGEP */
+:root{
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --accent:#2b6cb0;
+  --accent-dark:#2c5282;
+  --muted:#6b7280;
+  --radius:12px;
+  --maxw:720px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  background:linear-gradient(180deg,var(--bg),#ffffff);
+  color:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+}
+.container{
+  width:100%;
+  max-width:var(--maxw);
+}
+.hero{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:40px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(15,23,42,0.08);
+}
+.headline{
+  margin:0 0 12px 0;
+  font-size:2rem;
+  color:var(--accent-dark);
+}
+.intro{
+  color:var(--muted);
+  margin:0 0 24px 0;
+  line-height:1.5;
+}
+.nav-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;
+  padding:10px 18px;
+  background:var(--accent);
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  transition:transform .12s ease, background .15s ease, box-shadow .12s ease;
+  box-shadow: 0 6px 12px rgba(43,108,176,0.12);
+  will-change:transform;
+}
+.btn:hover{background:var(--accent-dark)}
+.btn:focus{outline:2px solid rgba(43,108,176,0.18); outline-offset:3px}
+.btn.small{padding:8px 12px;font-size:0.95rem}
+
+/* clicked animation */
+.btn.clicked{
+  transform: translateY(2px) scale(0.995);
+  box-shadow: 0 3px 8px rgba(15,23,42,0.06);
+}
+
+/* page card */
+.page{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:0 6px 18px rgba(15,23,42,0.06);
+}
+
+/* toast */
+.toast{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  bottom:24px;
+  background:rgba(17,24,39,0.95);
+  color:white;
+  padding:8px 14px;
+  border-radius:999px;
+  opacity:0;
+  transition:opacity .18s ease, transform .18s ease;
+  font-size:0.95rem;
+  z-index:9999;
+}
+.toast.visible{opacity:1; transform:translateX(-50%) translateY(0);}
+.footer{
+  margin-top:16px;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+}
